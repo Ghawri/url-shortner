@@ -4,7 +4,8 @@ const URL = require('../models/url');
 
 
 router.get('/',async (req,res)=>{  
-    const AllUrls = await URL.find({});
+     if(!req.user) return res.redirect('/login');
+    const AllUrls = await URL.find({createdBy:req.user._id});
     
     res.render('home',{AllUrls});
 })

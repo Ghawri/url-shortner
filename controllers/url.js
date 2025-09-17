@@ -2,7 +2,14 @@ const Shortid = require('short-id');
 const URL = require('../models/url');
 
 
+
 async function HandleShortUrl(req, res){
+const Uid = req.cookies.uid;
+
+ console.log("uid ",Uid );
+    if(Uid){
+    console.log("uid ",Uid );
+    }
     const AllUrls = await URL.find({});
 
     const body = req.body;
@@ -16,8 +23,9 @@ async function HandleShortUrl(req, res){
         redirectUrl: body.url,
         shortUrl: shortId,
         visitedHistory: [],
+        createdBy: req.user._id
     })
-
+    console.log("sesssion id")
     return res.render('home',{AllUrls});
 
 

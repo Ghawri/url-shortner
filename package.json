@@ -9,9 +9,11 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "mongoose": "^8.18.1",
-    "short-id": "^0.1.0-1"
+    "short-id": "^0.1.0-1",
+    "uuid": "^13.0.0"
   }
 }
